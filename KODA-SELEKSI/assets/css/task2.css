@@ -1,0 +1,20 @@
+        
+        /* Mengatur gaya font khusus */
+        .custom-font {
+            font-family: fantasy;
+            font-size: 17px;
+            font-weight: 300;
+        }
+
+        /* Mengatur latar belakang kuning untuk paragraf alamat */
+        .alamat-p {
+            background-color: yellow;
+            padding: 5px; /* Tambahan sedikit padding agar rapi */
+        }
+
+        /* Mengatur ukuran gambar */
+        .profil-img {
+            width: 500px;
+            height: 500px;
+            object-fit: cover; /* Agar gambar tidak gepeng */
+        }
