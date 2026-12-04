@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chatbot</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1c1e21; --muted:#6b7280; --acc:#2563eb; --bot:#e8eaee; --line:#d9dce1; --sel:#e6edfb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1115; --card:#181b21; --text:#e8eaee; --muted:#9aa0aa; --acc:#3b6fe0; --bot:#252932; --line:#2c313b; --sel:#222c44; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; justify-content: center; }
+  button { font: inherit; color: inherit; }
+  .app { position: relative; overflow: hidden; width: 100%; max-width: 640px; height: 100%; background: var(--card); --cw: min(30vw, 130px); }
+  .main { display: flex; flex-direction: column; height: 100%; min-width: 0; flex: 1; }
+  header { display: flex; align-items: center; gap: 4px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; border-bottom: 1px solid var(--line); }
+  header h1 { flex: 1; margin: 0; font-size: 16px; font-weight: 600; }
+  .icon { border: 0; background: transparent; width: 38px; height: 38px; border-radius: 10px; font-size: 20px; cursor: pointer; display: grid; place-items: center; }
+  .icon:active { background: var(--bg); }
+
+  .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 16px 6px; }
+  .cap { align-self: flex-end; max-width: 80%; font-size: 13px; color: var(--muted); margin: 0 4px 6px; white-space: pre-wrap; word-wrap: break-word; }
+  .bwrap { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--bot); border-radius: 18px; margin-bottom: 12px; }
+  .bwrap::after { content: ""; position: absolute; right: calc(var(--cw) / 2 - 8px); bottom: -7px; width: 16px; height: 16px; background: var(--bot); transform: rotate(45deg); border-radius: 3px; }
+  .bwrap.nt::after { display: none; }
+  .bub { min-height: 0; overflow-y: auto; padding: 12px 15px; white-space: pre-wrap; word-wrap: break-word; cursor: pointer; }
+  .chars { align-self: flex-end; display: flex; gap: 10px; }
+  .char { border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; width: var(--cw); }
+  button.char { cursor: pointer; }
+  button.char:active img { transform: scale(.94); }
+  .char img { width: 100%; height: auto; display: block; animation: bob 2.6s ease-in-out infinite; }
+  .char span { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .talk .char img { animation: talk .35s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  @keyframes talk { 50% { transform: translateY(-3px) rotate(-3deg); } }
+
+  form { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+  input[type=text] { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 16px; outline: none; }
+  button.send { border: 0; background: var(--acc); color: #fff; border-radius: 999px; padding: 0 18px; cursor: pointer; }
+  input:disabled, button.send:disabled { opacity: .5; }
+
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 5; }
+  .panel { position: absolute; top: 0; bottom: 0; right: 0; width: min(88%, 340px); background: var(--card); border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .2s; z-index: 6; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+  .open .scrim { opacity: 1; pointer-events: auto; }
+  .open .panel { transform: none; }
+  .ph { display: flex; align-items: center; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+  .ph b { flex: 1; }
+  .pbody { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; }
+  .item { display: flex; align-items: center; border-radius: 10px; }
+  .item:hover, .item.active { background: var(--sel); }
+  .item .t { flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; padding: 10px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .item .x { border: 0; background: transparent; color: var(--muted); font-size: 18px; width: 34px; height: 34px; cursor: pointer; }
+  .empty { color: var(--muted); font-size: 13px; padding: 10px; }
+  .tr { margin: 6px 4px; font-size: 14px; white-space: pre-wrap; word-wrap: break-word; }
+  .tr small { display: block; color: var(--muted); font-size: 11px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-top: 1px solid var(--line); }
+  .row button { flex: 1 1 auto; border: 1px solid var(--line); background: transparent; border-radius: 10px; padding: 8px 10px; font-size: 13px; cursor: pointer; }
+  .row button.pri { background: var(--acc); border-color: var(--acc); color: #fff; }
+  /* PC (layar lebar + mouse): riwayat jadi sidebar tetap, tanpa ikon */
+  @media (min-width: 1100px) and (pointer: fine) {
+    body { align-items: center; }
+    .app { display: flex; max-width: 1060px; height: min(92vh, 820px); border: 1px solid var(--line); border-radius: 18px; --cw: 150px; }
+    .panel { position: static; order: -1; transform: none; width: 300px; flex: none; border-left: 0; border-right: 1px solid var(--line); padding-top: 0; }
+    .scrim, #hist, #pclose, #newTop { display: none; }
+    .stage { padding: 20px 28px 8px; }
+    .bwrap { align-self: flex-end; max-width: 620px; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="main">
+  <header>
+    <h1>Chatbot</h1>
+    <button class="icon" id="newTop" aria-label="Chat baru">&#10010;</button>
+    <button class="icon" id="hist" aria-label="Riwayat chat">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </button>
+  </header>
+
+  <div class="stage">
+    <div class="cap" id="cap"></div>
+    <div class="bwrap" id="bwrap"><div class="bub" id="bub"></div></div>
+    <div class="chars" id="chars"></div>
+  </div>
+
+  <form id="f" autocomplete="off">
+    <input id="q" type="text" enterkeyhint="send">
+    <button class="send" id="send" type="submit">Kirim</button>
+  </form>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel">
+    <div class="ph"><b id="ptitle">Riwayat chat</b><button class="icon" id="pclose" aria-label="Tutup">&times;</button></div>
+    <div class="pbody">
+      <div id="plist"></div>
+      <div id="pview" hidden></div>
+    </div>
+    <div class="row" id="rview" hidden>
+      <button id="pback">&lsaquo; Kembali</button>
+      <button class="pri" id="pcont">Lanjutkan chat</button>
+    </div>
+    <div class="row" id="rlist">
+      <button id="bnew">+ Chat baru</button>
+      <button id="bexp">Export</button>
+      <button id="bimp">Import</button>
+      <button id="bname">Ganti nama / karakter</button>
+    </div>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </aside>
+</div>
+
+<script src="js/key.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/trade.js"></script>
+<script src="js/love.js"></script>
+<script src="js/wisata.js"></script>
+<script src="js/jepang.js"></script>
+<!-- topik baru: copy js/template.js, lalu tambah satu baris script di sini -->
+
+<script>
+  const KEY = 'chatbot.v1', P = Bot.personas, $ = id => document.getElementById(id);
+  const app = $('app'), input = $('q');
+  let step = 'chat', timer = null, full = '', viewId = null;
+
+  // ---------- penyimpanan ----------
+  function load() {
+    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.chats)) return d; } catch (e) {}
+    return { name: null, bot: null, chats: [], current: null };
+  }
+  let db = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
+  const cur = () => db.chats.find(c => c.id === db.current);
+  const botOf = c => (c && P[c.bot] ? c.bot : db.bot);
+  const nm = s => s.replace(/\{nama\}/g, db.name || 'bro');
+  const real = () => db.chats.filter(c => c.msgs.some(m => m.w === 'me'));
+  const desktop = () => matchMedia('(min-width:1100px) and (pointer:fine)').matches;
+  const sync = () => { if (desktop()) showList(); }; // sidebar PC selalu ikut update
+
+  // ---------- bubble karakter ----------
+  const talk = on => $('chars').classList.toggle('talk', on);
+  function say(text, instant) {
+    clearInterval(timer); timer = null; full = text;
+    const b = $('bub'); b.textContent = '';
+    $('bwrap').classList.toggle('nt', step !== 'chat');
+    if (instant || !text) { b.textContent = text; talk(false); return; }
+    let i = 0; talk(true);
+    timer = setInterval(() => {
+      b.textContent = text.slice(0, ++i); b.scrollTop = b.scrollHeight;
+      if (i >= text.length) { clearInterval(timer); timer = null; talk(false); }
+    }, 22);
+  }
+  $('bub').onclick = () => { if (timer) { clearInterval(timer); timer = null; $('bub').textContent = full; talk(false); } };
+
+  function setInput(disabled, ph) { input.disabled = disabled; $('send').disabled = disabled; input.placeholder = ph; }
+
+  function renderChars() {
+    const box = $('chars'); box.textContent = '';
+    const ids = step === 'chat' ? [botOf(cur())] : Object.keys(P);
+    ids.forEach(id => {
+      const el = document.createElement(step === 'pick' ? 'button' : 'div');
+      el.className = 'char';
+      const img = new Image(); img.src = P[id].img; img.alt = P[id].name;
+      const tag = document.createElement('span'); tag.textContent = P[id].name;
+      el.append(img, tag);
+      if (step === 'pick') el.onclick = () => choose(id);
+      box.appendChild(el);
+    });
+  }
+
+  // ---------- alur: nama -> pilih karakter -> chat ----------
+  function toName() {
+    step = 'name'; renderChars(); setInput(false, 'Ketik nama panggilan...'); $('cap').textContent = '';
+    say('Halo! Sebelum mulai, kamu mau dipanggil apa?'); input.focus();
+  }
+  function toPick() {
+    step = 'pick'; renderChars(); setInput(true, 'Pilih karakter dulu...'); $('cap').textContent = '';
+    say('Salam kenal, ' + db.name + '! Pilih temen ngobrolnya: Scary si hantu atau Nyanya si kucing. Tap salah satu ya.');
+  }
+  function choose(id) { db.bot = id; save(); newChat(); }
+
+  function showChat(c, typed) {
+    step = 'chat'; renderChars(); setInput(false, 'Ketik pertanyaan...');
+    const last = w => [...c.msgs].reverse().find(m => m.w === w);
+    const me = last('me'), bot = last('bot');
+    $('cap').textContent = me ? db.name + ': ' + me.t : '';
+    say(bot ? bot.t : '', !typed); sync();
+  }
+
+  function newChat() {
+    closePanel();
+    if (!db.name) return toName();
+    if (!P[db.bot]) return toPick();
+    const hello = nm(P[db.bot].hello);
+    let c = cur();
+    if (c && !c.msgs.some(m => m.w === 'me')) { c.bot = db.bot; c.topic = null; c.msgs = [{ w: 'bot', t: hello }]; }
+    else {
+      c = { id: Date.now().toString(36), title: 'Chat baru', bot: db.bot, topic: null, msgs: [{ w: 'bot', t: hello }] };
+      db.chats.unshift(c); db.current = c.id;
+    }
+    save(); showChat(c, true);
+  }
+
+  function boot() {
+    if (!db.name) return toName();
+    if (!P[db.bot]) return toPick();
+    if (cur()) showChat(cur(), false); else newChat();
+  }
+
+  function ask(text) {
+    const c = cur();
+    if (!c.msgs.some(m => m.w === 'me')) c.title = text.length > 34 ? text.slice(0, 34) + '…' : text;
+    c.msgs.push({ w: 'me', t: text }); save(); sync();
+    $('cap').textContent = db.name + ': ' + text; say('...', true);
+    setTimeout(() => {
+      const r = Bot.answer(text, { last: c.topic, bot: botOf(c), name: db.name });
+      if (r.topic) c.topic = r.topic;
+      c.msgs.push({ w: 'bot', t: r.text }); save();
+      if (db.current === c.id && step === 'chat') say(r.text);
+    }, 400);
+  }
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = input.value.trim(); input.value = '';
+    if (!v) return;
+    if (step === 'name') { db.name = v.slice(0, 20); save(); toPick(); }
+    else if (step === 'chat') ask(v);
+  });
+
+  // ---------- riwayat (ikon jam) ----------
+  function showList() {
+    viewId = null; $('ptitle').textContent = 'Riwayat chat';
+    $('plist').hidden = false; $('pview').hidden = true; $('rlist').hidden = false; $('rview').hidden = true;
+    const list = $('plist'); list.textContent = '';
+    const rows = real();
+    if (!rows.length) { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Belum ada riwayat.'; list.appendChild(e); }
+    rows.forEach(c => {
+      const row = document.createElement('div'); row.className = 'item' + (c.id === db.current ? ' active' : '');
+      const t = document.createElement('button'); t.className = 't';
+      t.textContent = (P[c.bot] ? P[c.bot].emoji : '💬') + ' ' + c.title; t.onclick = () => desktop() ? openChat(c.id) : showView(c.id);
+      const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Hapus chat');
+      x.onclick = () => { if (confirm('Hapus chat ini?')) delChat(c.id); };
+      row.append(t, x); list.appendChild(row);
+    });
+  }
+  function showView(id) {
+    const c = db.chats.find(x => x.id === id); if (!c) return;
+    viewId = id; $('ptitle').textContent = c.title;
+    $('plist').hidden = true; $('pview').hidden = false; $('rlist').hidden = true; $('rview').hidden = false;
+    const v = $('pview'); v.textContent = '';
+    c.msgs.forEach(m => {
+      const d = document.createElement('div'); d.className = 'tr';
+      const s = document.createElement('small');
+      s.textContent = m.w === 'me' ? (db.name || 'Kamu') : (P[botOf(c)] ? P[botOf(c)].name : 'Bot');
+      d.append(s, document.createTextNode(m.t)); v.appendChild(d);
+    });
+  }
+  function delChat(id) {
+    const was = db.current === id;
+    db.chats = db.chats.filter(c => c.id !== id);
+    if (was) db.current = db.chats.length ? db.chats[0].id : null;
+    save();
+    if (!cur()) return newChat();
+    if (was) showChat(cur(), false);
+    showList();
+  }
+  function openChat(id) { const c = db.chats.find(x => x.id === id); if (!c) return; db.current = id; save(); showChat(c, false); }
+  function openPanel() { showList(); app.classList.add('open'); }
+  function closePanel() { app.classList.remove('open'); }
+  $('hist').onclick = openPanel; $('pclose').onclick = closePanel; $('scrim').onclick = closePanel;
+  $('newTop').onclick = newChat; $('bnew').onclick = newChat;
+  $('pback').onclick = showList;
+  $('pcont').onclick = () => { const c = db.chats.find(x => x.id === viewId); if (!c) return; db.current = c.id; save(); closePanel(); showChat(c, false); };
+  $('bname').onclick = () => { closePanel(); toName(); };
+
+  // ---------- export / import ----------
+  $('bexp').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+    a.download = 'chatbot-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $('bimp').onclick = () => $('file').click();
+  $('file').onchange = e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (!d || !Array.isArray(d.chats)) throw 0;
+        const have = new Set(db.chats.map(c => c.id)); let n = 0;
+        d.chats.forEach(c => {
+          if (!c || !c.id || !Array.isArray(c.msgs) || have.has(String(c.id))) return;
+          db.chats.push({ id: String(c.id), title: String(c.title || 'Chat'), bot: P[c.bot] ? c.bot : null, topic: c.topic || null,
+            msgs: c.msgs.filter(m => m && (m.w === 'me' || m.w === 'bot')).map(m => ({ w: m.w, t: String(m.t) })) });
+          n++;
+        });
+        if (!db.name && d.name) db.name = String(d.name).slice(0, 20);
+        if (!P[db.bot] && P[d.bot]) db.bot = d.bot;
+        save(); showList(); alert(n + ' chat diimpor.');
+        if (step !== 'chat' && db.name && P[db.bot]) { closePanel(); boot(); }
+      } catch (err) { alert('File backup tidak valid.'); }
+    };
+    r.readAsText(f);
+  };
+
+  addEventListener('resize', () => { if (desktop()) showList(); });
+  boot();
+</script>
+</body>
+</html>
