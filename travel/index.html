@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<title>Wanderlux — Tour &amp; Travel</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<div id="navbar"></div>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Jelajahi alam Indonesia dengan perjalanan yang tenang</h1>
+    <p class="lead">Paket wisata terkurasi, armada nyaman, dan pendamping perjalanan yang siap membantu dari rencana sampai pulang.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="packages.html"><i class="fa-solid fa-map-location-dot"></i>Lihat paket wisata</a>
+      <a class="btn btn-ghost" href="transport.html"><i class="fa-solid fa-van-shuttle"></i>Sewa transport</a>
+    </div>
+    <div class="hero-facts">
+      <div><span class="ic"><i class="fa-solid fa-mountain"></i></span><div><b>120+</b><span>Destinasi</span></div></div>
+      <div><span class="ic"><i class="fa-solid fa-users"></i></span><div><b>8.500</b><span>Wisatawan puas</span></div></div>
+      <div><span class="ic"><i class="fa-solid fa-star"></i></span><div><b>4,8</b><span>Rating rata-rata</span></div></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="arch"><img src="https://picsum.photos/seed/hero1/1000/1250" alt="Pemandangan alam" onerror="this.remove()"></div>
+    <div class="hero-note"><b><i class="fa-solid fa-water"></i>Bali Seaside Escape</b><span>4 hari 3 malam, mulai Rp 3.200.000</span></div>
+  </div>
+</div></section>
+
+<section class="soft" style="padding-top:24px"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Paket wisata pilihan</h2><p>Perjalanan yang sudah kami jalani dan rekomendasikan.</p></div>
+    <a class="link" href="packages.html">Semua paket<i class="fa-solid fa-arrow-right-long"></i></a>
+  </div>
+  <div class="grid grid-3" id="home-packages"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><div><h2>Kenapa memilih kami</h2></div></div>
+  <div class="why">
+    <div><span class="ic"><i class="fa-solid fa-route"></i></span><h3>Itinerary terkurasi</h3><p>Rute disusun agar tidak terburu-buru dan tetap memuat tempat terbaik.</p></div>
+    <div><span class="ic"><i class="fa-solid fa-bus"></i></span><h3>Armada terawat</h3><p>Kendaraan dicek berkala dengan sopir berpengalaman.</p></div>
+    <div><span class="ic"><i class="fa-solid fa-tags"></i></span><h3>Harga jelas</h3><p>Rincian biaya tertulis sejak awal, tanpa biaya tersembunyi.</p></div>
+    <div><span class="ic"><i class="fa-solid fa-headset"></i></span><h3>Respons cepat</h3><p>Tim kami membalas lewat WhatsApp selama jam operasional.</p></div>
+  </div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Transport untuk setiap rombongan</h2><p>Dari mobil keluarga sampai bus pariwisata.</p></div>
+    <a class="link" href="transport.html">Semua armada<i class="fa-solid fa-arrow-right-long"></i></a>
+  </div>
+  <div class="grid grid-3" id="home-transport"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Cerita dan panduan</h2><p>Tips, itinerary, dan inspirasi untuk perjalanan berikutnya.</p></div>
+    <a class="link" href="blog.html">Semua artikel<i class="fa-solid fa-arrow-right-long"></i></a>
+  </div>
+  <div class="grid grid-3" id="home-blog"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta">
+    <h2>Rencanakan perjalanan Anda bersama kami</h2>
+    <p>Ceritakan tujuan, jumlah peserta, dan tanggal. Kami kirimkan penawaran dalam satu hari kerja.</p>
+    <a class="btn btn-primary" id="cta-wa" target="_blank" rel="noopener" href="#"><i class="fa-brands fa-whatsapp"></i>Konsultasi via WhatsApp</a>
+  </div>
+</div></section>
+</main>
+
+<div id="footer"></div>
+<script src="include/navbar.js"></script>
+<script src="include/social.js"></script>
+<script src="include/footer.js"></script>
+<script src="packages/packages.js"></script>
+<script src="transport/transport.js"></script>
+<script src="blog/data-blog.js"></script>
+<script src="js/main.js"></script>
+<script>document.getElementById("cta-wa").href = waLink("Halo " + SITE.name + ", saya ingin konsultasi perjalanan.");</script>
+</body></html>
