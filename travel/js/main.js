@@ -137,6 +137,58 @@ function renderTransportDetail() {
   </div></section>`;
 }
 
+
+/* ===== Card swiper: 3 kartu (PC), 2 (tablet), 1 (HP). Semua item tetap tampil, geser untuk melihat. ===== */
+function mountSwiper(el, cards) {
+  el.className = "cs";
+  if (!cards.length) { el.innerHTML = '<p class="empty">Tidak ada hasil. Coba kata kunci atau kategori lain.</p>'; return; }
+  el.innerHTML = `<div class="cs-track">${cards.map((c, i) => `<div class="cs-item" style="--i:${i}">${c}</div>`).join("")}</div>
+    <div class="cs-ctrl"><button type="button" class="cs-btn prev" aria-label="Sebelumnya"><i class="fa-solid fa-arrow-left-long"></i></button><div class="cs-dots"></div><button type="button" class="cs-btn next" aria-label="Berikutnya"><i class="fa-solid fa-arrow-right-long"></i></button></div>`;
+  const track = el.querySelector(".cs-track"), items = [...track.children], dotsEl = el.querySelector(".cs-dots");
+  const prev = el.querySelector(".prev"), next = el.querySelector(".next"), ctrl = el.querySelector(".cs-ctrl");
+  const pv = () => parseInt(getComputedStyle(track).getPropertyValue("--pv")) || 1;
+  const stepW = () => items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : items[0].offsetWidth;
+  const pages = () => Math.ceil(items.length / pv());
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+  function build() {
+    const n = pages();
+    ctrl.style.display = n > 1 ? "" : "none";
+    dotsEl.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Halaman ${i + 1}"></button>`).join("");
+    [...dotsEl.children].forEach((d, i) => d.onclick = () => track.scrollTo({ left: i * stepW() * pv(), behavior: "smooth" }));
+    update();
+  }
+  function update() {
+    const n = pages(), sl = track.scrollLeft;
+    const idx = sl >= maxScroll() - 3 ? n - 1 : Math.min(n - 1, Math.round(sl / (stepW() * pv())));
+    [...dotsEl.children].forEach((d, i) => d.classList.toggle("on", i === idx));
+    prev.disabled = sl <= 2; next.disabled = sl >= maxScroll() - 2;
+  }
+  prev.onclick = () => track.scrollBy({ left: -stepW() * pv(), behavior: "smooth" });
+  next.onclick = () => track.scrollBy({ left: stepW() * pv(), behavior: "smooth" });
+  let raf; track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(build).observe(track); else window.addEventListener("resize", build);
+
+  // geser dengan mouse (di HP sudah otomatis dengan jari)
+  let down = false, sx = 0, sl0 = 0, moved = 0;
+  track.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; sx = e.clientX; sl0 = track.scrollLeft; moved = 0; });
+  window.addEventListener("pointermove", e => {
+    if (!down) return;
+    moved = Math.abs(e.clientX - sx);
+    if (moved > 6) { track.style.scrollSnapType = "none"; track.classList.add("drag"); track.scrollLeft = sl0 - (e.clientX - sx); }
+  });
+  window.addEventListener("pointerup", () => {
+    if (!down) return; down = false;
+    if (track.classList.contains("drag")) {
+      track.classList.remove("drag");
+      const to = Math.round(track.scrollLeft / stepW()) * stepW();
+      track.style.scrollSnapType = ""; track.scrollTo({ left: to, behavior: "smooth" });
+    }
+  });
+  track.addEventListener("click", e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  build();
+}
+
 /* Filter generik: kategori + pencarian */
 function setupList({ items, key, fields, render, gridId, filtersId, searchId }) {
   const cats = ["Semua", ...new Set(items.map(i => i[key]))];
@@ -146,7 +198,7 @@ function setupList({ items, key, fields, render, gridId, filtersId, searchId }) 
     const res = items.filter(i =>
       (cat === "Semua" || i[key] === cat) &&
       fields.some(f => String(i[f]).toLowerCase().includes(q)));
-    grid.innerHTML = res.length ? res.map(render).join("") : `<p class="empty">Tidak ada hasil. Coba kata kunci atau kategori lain.</p>`;
+    mountSwiper(grid, res.map(render));
   };
   filters.innerHTML = cats.map(c => `<button class="${c === cat ? "on" : ""}">${c}</button>`).join("");
   filters.onclick = e => {
@@ -162,9 +214,9 @@ function setupList({ items, key, fields, render, gridId, filtersId, searchId }) 
 (function () {
   const page = document.body.dataset.page;
   if (page === "home") {
-    $("#home-packages").innerHTML = PACKAGES.slice(0, 3).map(packageCard).join("");
-    $("#home-transport").innerHTML = TRANSPORTS.slice(0, 3).map(transportCard).join("");
-    $("#home-blog").innerHTML = BLOGS.slice(0, 3).map(blogCard).join("");
+    mountSwiper($("#home-packages"), PACKAGES.map(packageCard));
+    mountSwiper($("#home-transport"), TRANSPORTS.map(transportCard));
+    mountSwiper($("#home-blog"), BLOGS.map(blogCard));
   }
   if (page === "packages") setupList({ items: PACKAGES, key: "category", fields: ["name", "location", "desc"], render: packageCard, gridId: "#grid", filtersId: "#filters", searchId: "#search" });
   if (page === "transport") setupList({ items: TRANSPORTS, key: "type", fields: ["name", "type"], render: transportCard, gridId: "#grid", filtersId: "#filters", searchId: "#search" });

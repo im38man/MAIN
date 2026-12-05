@@ -1,8 +1,9 @@
-/* Ikuti Kami — tampilan akun sosial media berganti otomatis tiap 3 detik.
+/* Ikuti Kami — tampilan akun sosial media berganti otomatis (jeda diatur di SITE.socialInterval, config.js).
    Isi akun (handle, link, angka) diatur di SITE.social pada include/navbar.js */
 (function () {
+  const INTERVAL = SITE.socialInterval || 5000;
   const S = SITE.social, ph = (s, w, h) => `https://picsum.photos/seed/${s}/${w}/${h}`;
-  const av = ph("wanderlux-logo", 160, 160);
+  const av = ph("mantravel-logo", 160, 160);
 
   const slides = [
     { id: "instagram", name: "Instagram", icon: "fa-brands fa-instagram", color: "#e1306c",
@@ -75,6 +76,7 @@
   const section = document.createElement("section");
   section.className = "social";
   section.id = "ikuti-kami";
+  section.style.setProperty("--dur", INTERVAL + "ms");
   section.innerHTML = `
   <div class="wrap social-grid">
     <div>
@@ -85,7 +87,7 @@
         <button class="soc-tab" role="tab" data-i="${i}" style="--c:${s.color};--bg:${s.bg || s.color}">
           <span class="ic"><i class="${s.icon}"></i></span>
           <span><b>${s.name}</b><span>${s.handle}</span></span>
-          <span class="bar"></span>
+          <span class="soc-bar"></span>
         </button>`).join("")}
       </div>
       <a class="soc-open" id="soc-open" target="_blank" rel="noopener" href="#"></a>
@@ -117,9 +119,9 @@
     open.innerHTML = `<i class="${s.icon}"></i>${s.cta}`;
     open.href = s.url;
     // restart animasi progress bar
-    const bar = tabs[i].querySelector(".bar"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    const bar = tabs[i].querySelector(".soc-bar"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
     clearTimeout(timer);
-    timer = setTimeout(() => show((cur + 1) % slides.length), 3000);
+    timer = setTimeout(() => show((cur + 1) % slides.length), INTERVAL);
   }
 
   tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
