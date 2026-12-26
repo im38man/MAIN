@@ -416,14 +416,16 @@ body { background-color: #f3ead7; min-height: 100vh; display: flex; flex-directi
 .kertas, .belakang::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: 0; right: 0; background: #fff linear-gradient(to left, rgba(0,0,0,.28), transparent 22px); }
 .belakang { background: var(--sampul); }
 .tunggal .paper .sheet::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 22px; background: linear-gradient(to right, rgba(0,0,0,.28), transparent); pointer-events: none; z-index: 2; }
-/* nomor halaman di kanan bawah */
+/* nomor halaman */
 .stage .open-book footer #page-numbers { display: block; }
-.stage .open-book footer #page-numbers > li { text-align: right; }
+.stage.tunggal .open-book footer #page-numbers > li { text-align: right; }
 .stage.tunggal .open-book footer #page-numbers > li + li { display: none; }
 /* HP: judul di kiri atas, penulis di kanan atas */
 .stage.tunggal .open-book header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1em; }
 .stage.tunggal .open-book header > :last-child { text-align: right; }
 .tunggal .paper.blank { background: #fff linear-gradient(to left, rgba(0,0,0,.28), transparent 22px); }
+.stage.gerak .kertas, .stage.tunggal .belakang::before { left: 8px; }
+.stage.gerak .papan.kiri { border-radius: 6px 0 0 6px; }
 /* sampul buku tertutup */
 .depan { display: flex; align-items: center; justify-content: center; background: var(--sampul); border-radius: .25em; color: #fff; font: 700 1.8em/1.3 'Playfair Display', serif; text-align: center; }
 .depan img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -545,6 +547,10 @@ body { overflow-x: hidden; }
             const k = single ? n + 1 : n * 2 + i + 1;
             li.textContent = k > jumlah ? '\u00a0' : k;
         });
+        /* tablet berdiri (satu halaman): ganjil di kiri, genap di kanan. HP: selalu kanan */
+        if (single && innerWidth >= 600 && n % 2 === 0) {
+            book.querySelector('#page-numbers li').style.setProperty('text-align', 'left', 'important');
+        }
         art.querySelectorAll('.hal').forEach((hal, i) => {
             hal.style.height = artH + 'px';
             hal.style.fontSize = (font[i] || 1) + 'em';
@@ -611,8 +617,12 @@ body { overflow-x: hidden; }
     }
 
     function geserBelakang(p) {
-        stage.style.transform = single ? `translateX(${(W + 8 - S / 2) * p}px)` : `translateX(${25 * p}%)`;
-        stage.style.clipPath = p > 0 ? 'none' : '';
+        if (single) {
+            zoom((W + 8 - S) / 2, -(W + 8) / 2, p);
+        } else {
+            stage.style.transform = `translateX(${25 * p}%)`;
+            stage.style.clipPath = p > 0 ? 'none' : '';
+        }
     }
 
     const akhir = () => BUKU.coverBelakang ? total : total - 1;
@@ -676,8 +686,26 @@ body { overflow-x: hidden; }
     }
 
     /* buku tertutup digeser ke tengah layar */
+    /* HP: kamera mundur sampai kedua sisi buku kelihatan (seperti di PC), lalu maju lagi.
+       c0 dan c1 = titik yang ada di tengah layar, diukur dari lipatan, di awal dan akhir */
+    function zoom(c0, c1, p) {
+        const tengah = (W + 8 - S) / 2;
+        const kecil = (S + W + 8) / (2 * (W + 8));
+        const k = 1 - (1 - kecil) * Math.sin(Math.PI * p);
+        const c = c0 * 2 * (p - .5) * (p - 1) + c1 * 2 * p * (p - .5);
+        stage.style.transformOrigin = `${S}px 50%`;
+        stage.style.transform = `translateX(${tengah - k * c}px) scale(${k})`;
+        /* kertas kiri dibuat selebar halaman penuh selama sampul bergerak */
+        const bergerak = p > 0 && p < 1 || c1 < 0 && p === 1;
+        stage.style.clipPath = bergerak ? 'none' : '';
+        stage.classList.toggle('gerak', bergerak);
+        base[0].style.left = bergerak ? `${S - W - 8}px` : `${-jarakKiri}px`;
+        base[0].style.width = bergerak ? `${W + 8}px` : `${S + jarakKiri}px`;
+    }
+
     function geser(p) {
-        stage.style.transform = single ? `translateX(${-S / 2 * (1 - p)}px)` : `translateX(${-25 * (1 - p)}%)`;
+        if (single) zoom((W + 8) / 2, (W + 8 - S) / 2, p);
+        else stage.style.transform = `translateX(${-25 * (1 - p)}%)`;
     }
 
     function show() {
@@ -688,11 +716,11 @@ body { overflow-x: hidden; }
         stage.style.clipPath = '';
         geser(current < 0 ? 0 : 1);
         if (belakang && current === total) {
-            base.forEach(b => toggle(b, false));
             belakang.style.transform = 'rotateY(-180deg)';
             belakang.style.pointerEvents = '';
             [...belakang.children].forEach(f => toggle(f, true));
             geserBelakang(1);
+            base.forEach(b => toggle(b, false));
         }
         leaf = null;
     }
@@ -777,7 +805,7 @@ body { overflow-x: hidden; }
 
     /* p = 0 (belum dibalik) sampai 1 (sudah dibalik) */
     function sudutAkhir() {
-        if (!single || leaf === belakang) return 180;
+        if (!single || leaf === belakang || leaf === sampul) return 180;
         const lebar = leaf === sampul ? W + 8 : W;
         for (let a = 91; a < 180; a++) {
             const r = a * Math.PI / 180;
@@ -800,10 +828,11 @@ body { overflow-x: hidden; }
     function settle(from, to, done) {
         busy = true;
         const jarak = Math.abs(to - from);
-        const start = performance.now(), time = single ? 120 + 260 * jarak : 150 + 450 * jarak;
+        const start = performance.now(), sampulGerak = leaf === sampul || leaf === belakang;
+        const time = single && !sampulGerak ? 120 + 260 * jarak : 150 + (single ? 600 : 450) * jarak;
         (function frame(now) {
             const t = Math.max(0, Math.min(1, (now - start) / time));
-            setTurn(from + (to - from) * (1 - Math.pow(1 - t, single ? 1.6 : 3)));
+            setTurn(from + (to - from) * (sampulGerak && single ? (1 - Math.cos(Math.PI * t)) / 2 : 1 - Math.pow(1 - t, single ? 1.6 : 3)));
             if (t < 1) return requestAnimationFrame(frame);
             busy = false;
             done();
