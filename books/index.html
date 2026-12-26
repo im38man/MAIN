@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Layout</title>
+<style>
+@import url(https://fonts.googleapis.com/css?family=Crimson+Text:400,700,900,400italic,700italic,900italic|Playfair+Display:400,700,900,400italic,700italic,900italic|Rock+Salt:400);
+
+*,
+:before,
+:after {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1d1f20;
+    color: #e5e5e5;
+    font: 16px/1.25 'Crimson Text', sans-serif;
+    margin: 0;
+}
+
+#wrapper {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 80em;
+}
+
+#container {
+    float: left;
+    padding: 1em;
+    width: 100%;
+}
+
+
+
+/*** OPEN BOOK ***/
+.open-book {
+    background: #fff;
+    box-shadow: rgba(0,0,0,0.5) 0 1em 3em;
+    color: #000;
+    padding: 2em;
+}
+
+.open-book * {
+    position: relative;
+}
+
+/* Highlight */
+.open-book *::-moz-selection {
+    background: rgba(222,255,0,0.75);
+}
+
+.open-book *::selection {
+    background: rgba(222,255,0,0.75);
+}
+
+/* Header/Footer */
+.open-book header {
+    padding-bottom: 1em;
+}
+
+.open-book header *,
+.open-book footer * {
+    font: 700 1em/1.25 'Playfair Display', sans-serif;
+    letter-spacing: 0.125em;
+    margin: 0;
+}
+
+.open-book header * {
+    font-size: 0.75em;
+    text-transform: uppercase;
+}
+
+.open-book footer {
+    padding-top: 1em;
+}
+
+.open-book footer #page-numbers {
+    display: none;
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.open-book footer #page-numbers > li:last-child {
+    text-align: right;
+}
+
+/* Chapter Title */
+.open-book .chapter-title {
+    background: ;
+    background-size: 0.5em 0.5em;
+    font: 700 7vw/1.25 'Playfair Display', sans-serif;
+    letter-spacing: 0.125em;
+    margin: 0 0 1em 0;
+    padding: 1em 0;
+    position: relative;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.open-book .chapter-title:before,
+.open-book .chapter-title:after {
+    border: solid 0 #000;
+    border-width: 0.05em 0;
+    bottom: calc((0.125em / 2) * 3);
+    content: '';
+    height: 0.15em;
+    position: absolute;
+    width: calc(50% - (1em / 2));
+}
+
+.open-book .chapter-title:before {
+    left: 0;
+}
+
+.open-book .chapter-title:after {
+    right: 0;
+}
+
+/* Body Copy */
+.open-book article {
+    line-height: 1.5;
+}
+
+.open-book article *:not(.chapter-title):not(hr):not(dl) {
+    margin: 0 auto;
+    max-width: 28.125em;
+}
+
+.open-book article p {
+    text-indent: 2em;
+}
+
+.open-book .chapter-title + p:first-of-type {
+    text-indent: 0;
+}
+
+.open-book .chapter-title + p:first-of-type:first-letter {
+    float: left;
+    font: 700 3em/0.65 'Playfair Display', sans-serif;
+    padding: 0.15em 0.05em 0 0;
+    text-transform: uppercase;
+}
+
+.open-book article > ul,
+.open-book article > ol {
+    padding-left: 3em;
+}
+
+.open-book article > ul ul {
+    padding-left: 1em;
+}
+
+.open-book a {
+   
+    background-size: auto 0.5em;
+    color: rgba(0,0,0,0.5);
+    text-decoration: none;
+}
+
+.open-book sup {
+    color: #cc0000;
+    font-family: 'Rock Salt', cursive;
+    left: 0;
+    margin-top: -1em!important;
+    max-width: 100%!important;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+}
+
+.open-book mark {
+    background: linear-gradient(to bottom, rgba(222,255,0,1) 0%,rgba(222,255,0,0.5) 60%,rgba(222,255,0,1) 100%);
+}
+
+.open-book mark.pink {
+    background: linear-gradient(to bottom, rgba(255,69,190,1) 0%,rgba(255,107,203,0.5) 60%,rgba(255,107,203,1) 100%);
+}
+
+.open-book mark.blue {
+    background: linear-gradient(to bottom, rgba(73,179,255,1) 0%,rgba(107,193,255,0.5) 60%,rgba(107,193,255,1) 100%);
+}
+
+.open-book mark.green {
+    background: linear-gradient(to bottom, rgba(67,226,15,1) 0%,rgba(39,229,54,0.5) 60%,rgba(39,229,54,1) 100%);
+}
+
+.open-book mark.orange {
+    background: linear-gradient(to bottom, rgba(255,134,9,1) 0%,rgba(255,177,34,0.5) 60%,rgba(255,177,34,1) 100%);
+}
+
+.open-book hr {
+    background-color: #000;
+    border: 0;
+    height: 2px;
+    margin: 1em 0;
+}
+
+.open-book dl {
+    border: solid 0 #ccc;
+    border-width: 0.0625em 0;
+    break-inside: avoid-column;
+    margin: 1em auto;
+    padding: 1em 0;
+}
+
+
+
+/*** MEDIA QUERIES ***/
+@media only screen and ( min-width: 50em ) {
+
+    .open-book {
+        margin: 1em;
+        position: relative;
+    }
+
+    .open-book:before {
+        background-color: #8B4513;
+        border-radius: 0.25em;
+        bottom: -1em;
+        content: '';
+        left: -1em;
+        position: absolute;
+        right: -1em;
+        top: -1em;
+        z-index: -1;
+    }
+
+    .open-book:after {
+        background: linear-gradient(to right, transparent 0%,rgba(0,0,0,0.2) 46%,rgba(0,0,0,0.5) 49%,rgba(0,0,0,0.6) 50%,rgba(0,0,0,0.5) 51%,rgba(0,0,0,0.2) 52%,transparent 100%);
+        bottom: -1em;
+        content: '';
+        left: 50%;
+        position: absolute;
+        top: -1em;
+        transform: translate(-50%,0);
+        width: 4em;
+        z-index: 1;
+    }
+
+    .open-book > * {
+        column-count: 2;
+        column-gap: 6em;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Header/Footer */
+    .open-book header:before,
+    .open-book header:after,
+    .open-book footer:before,
+    .open-book footer:after {
+        background: #fff;
+        border-radius: 25%;
+        content: '';
+        height: 2em;
+        position: absolute;
+        z-index: -1;
+        width: calc(50% + 2em);
+    }
+
+    .open-book header:before,
+    .open-book footer:before,
+    .open-book footer:after {
+        border-top-left-radius: 0;
+    }
+
+    .open-book header:after,
+    .open-book footer:before,
+    .open-book footer:after {
+        border-top-right-radius: 0;
+    }
+
+    .open-book header:before,
+    .open-book header:after,
+    .open-book footer:after {
+        border-bottom-right-radius: 0;
+    }
+
+    .open-book header:before,
+    .open-book header:after,
+    .open-book footer:before {
+        border-bottom-left-radius: 0;
+    }
+
+    .open-book header:before,
+    .open-book header:after {
+        top: -2.65em;
+    }
+
+    .open-book header:before,
+    .open-book footer:before {
+        right: 50%;
+    }
+
+    .open-book header:before {
+        transform: rotate(-2deg);
+    }
+
+    .open-book header:after,
+    .open-book footer:after {
+        left: 50%;
+    }
+
+    .open-book header:after {
+        transform: rotate(2deg);
+    }
+
+    .open-book footer:before,
+    .open-book footer:after {
+        bottom: -2.65em;
+    }
+
+    .open-book footer:before {
+        transform: rotate(2deg);
+    }
+
+    .open-book footer:after {
+        transform: rotate(-2deg);
+    }
+
+    .open-book header > *:last-child,
+    .open-book footer > *:last-child {
+        text-align: right;
+    }
+
+    .open-book footer #page-numbers {
+        display: block;
+    }
+
+    /* Chapter Title */
+    .open-book .chapter-title {
+        font-size: 3em;
+    }
+
+    .open-book .chapter-title:before,
+    .open-book .chapter-title:after {
+        height: 0.125em;
+    }
+
+    /* Body Copy */
+    .open-book article p {
+        text-indent: 3em;
+    }
+
+    .open-book article > ul,
+    .open-book article > ol {
+        padding-left: 4em;
+    }
+
+}</style>
+</head>
+<body>
+
+<div id="wrapper">
+    <div id="container">
+
+        <section class="open-book">
+            <header>
+                <h1>Book Layout</h1>
+                <h6>Erin E. Sullivan</h6>
+            </header>
+            <article></article>
+            <footer>
+                <ol id="page-numbers">
+                    <li>1</li>
+                    <li>2</li>
+                </ol>
+            </footer>
+        </section>
+
+    </div>
+</div>
+
+
+<!-- ===== TAMBAHAN: efek tarik kertas (kode asli di atas tidak diubah) ===== -->
+<style>
+.stage { position: relative; perspective: 2500px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.stage.drag { cursor: grabbing; }
+.clip { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.sheet { position: absolute; top: 0; isolation: isolate; display: flow-root; }
+.stage .open-book article { column-fill: auto; }
+.leaf { position: absolute; top: 0; bottom: 0; transform-style: preserve-3d; z-index: 5; }
+.leaf > .clip { left: 0; width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.leaf > .back { transform: rotateY(180deg); }
+.blank { background: #fff; }
+/* gambar dan pemisah halaman */
+.stage .open-book article .hal { max-width: none; margin: 0; overflow: hidden auto; break-inside: avoid; scrollbar-width: thin; }
+.stage .open-book article .hal > ul { padding-left: 3em; }
+.stage .open-book article .hal > ul ul { padding-left: 1em; }
+@media (max-width: 49.99em) { .stage .open-book article .hal > ul { padding-left: 1.5em; } }
+.stage .open-book article img.gambar { display: block; max-width: 100%; object-fit: cover; margin: 1em auto; }
+.stage .open-book article .hal > img.gambar:first-child { margin-top: 0; }
+/* latar cream, buku di tengah layar */
+body { background-color: #f3ead7; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+#wrapper { width: 100%; }
+.stage { margin: 0 auto; }
+.stage .open-book { box-shadow: none; }
+.stage .cover .open-book { box-shadow: rgba(60,35,10,.35) 0 1em 2.5em; }
+.stage .open-book .chapter-title { font-size: 2em; padding: .5em 0; }
+@media (max-height: 32em) {
+    .stage .open-book > * { column-gap: 2.5em; }
+    .stage .open-book { padding-left: 1em; padding-right: 1em; }
+    .stage .open-book article { font-size: .85em; }
+    .stage .open-book .chapter-title { font-size: 1.3em; }
+}
+/* warna sampul mengikuti gambar cover */
+.stage .open-book::before { background-color: var(--sampul); }
+.area { position: absolute; top: 0; right: 0; bottom: 0; left: 0; perspective: 2500px; }
+/* mode HP: tulisan di kanan, kertas putih kosong di kiri */
+.stage.tunggal { clip-path: inset(-100px -100px -100px calc(var(--tepi) * -1)); }
+.papan { position: absolute; top: 0; bottom: 0; background: var(--sampul); }
+.papan.kanan { border-radius: 0 6px 6px 0; box-shadow: rgba(60,35,10,.35) 0 1em 2.5em; }
+.kertas, .belakang::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: 0; right: 0; background: #fff linear-gradient(to left, rgba(0,0,0,.28), transparent 22px); }
+.belakang { background: var(--sampul); }
+.tunggal .paper .sheet::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 22px; background: linear-gradient(to right, rgba(0,0,0,.28), transparent); pointer-events: none; z-index: 2; }
+/* nomor halaman di kanan bawah */
+.stage .open-book footer #page-numbers { display: block; }
+.stage .open-book footer #page-numbers > li { text-align: right; }
+.stage.tunggal .open-book footer #page-numbers > li + li { display: none; }
+/* HP: judul di kiri atas, penulis di kanan atas */
+.stage.tunggal .open-book header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1em; }
+.stage.tunggal .open-book header > :last-child { text-align: right; }
+.tunggal .paper.blank { background: #fff linear-gradient(to left, rgba(0,0,0,.28), transparent 22px); }
+/* sampul buku tertutup */
+.depan { display: flex; align-items: center; justify-content: center; background: var(--sampul); border-radius: .25em; color: #fff; font: 700 1.8em/1.3 'Playfair Display', serif; text-align: center; }
+.depan img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+/* penyesuaian layar: HP, tablet, PC */
+body { overflow-x: hidden; }
+#container { padding: .75em; }
+#wrapper { max-width: 100em; }
+@media (max-width: 49.99em) {
+    .stage .open-book { padding: 1.25em; }
+    .stage .open-book article p { text-indent: 1.5em; }
+    .stage .open-book article > ul { padding-left: 1.5em; }
+}
+@media (min-width: 37.5em) and (max-width: 49.99em) and (min-height: 50em) {
+    .stage .open-book article { font-size: 1.2em; }
+}
+@media (min-width: 50em) and (max-width: 70em) {
+    .stage .open-book > * { column-gap: 4em; }
+    .stage .open-book .chapter-title { font-size: 2.2em; }
+    .stage .open-book article p { text-indent: 2em; }
+}
+@media (min-width: 90em) and (min-height: 50em) {
+    .stage .open-book article { font-size: clamp(1em, 1.04vw, 1.3em); }
+}
+@media (max-height: 45em) {
+    .stage .open-book .chapter-title { font-size: 1.6em; padding: .25em 0 .5em; margin-bottom: .5em; }
+}
+@media (max-height: 32em) {
+    .stage .open-book { padding-top: .75em; padding-bottom: .75em; }
+    .stage .open-book header { padding-bottom: .5em; }
+    .stage .open-book footer { padding-top: .5em; }
+}
+/* sampul diam di tempat, yang bergerak hanya kertas */
+.cover .open-book > * { visibility: hidden; }
+.paper .open-book { box-shadow: none; }
+.paper .open-book::before { display: none; }
+/* semua halaman disiapkan dari awal supaya teks tidak dimuat ulang */
+.stage > .clip, .leaf > .clip { will-change: transform, opacity; }
+</style>
+<script src="data-text.js"></script>
+<script>
+(() => {
+    const box = document.getElementById('container');
+    const original = box.querySelector('.open-book');
+
+    /* isi buku diambil dari data-text.js, urutan di data = urutan di halaman */
+    original.querySelector('header h1').textContent = BUKU.judul;
+    original.querySelector('header h6').textContent = BUKU.penulis;
+    const isi = original.querySelector('article');
+
+    BUKU.halaman.forEach((bagian, i) => {
+        const hal = document.createElement('div');
+        hal.className = 'hal';
+        hal.dataset.i = i;
+        bagian.forEach(b => {
+            if (typeof b === 'string') return hal.insertAdjacentHTML('beforeend', b);
+            const img = document.createElement('img');
+            img.className = 'gambar';
+            img.src = b.img;
+            img.alt = '';
+            img.draggable = false;
+            img.style.width = b.width ? b.width + 'px' : '100%';
+            img.style.height = (b.height || 150) + 'px';
+            hal.appendChild(img);
+        });
+        isi.appendChild(hal);
+    });
+
+    /* warna sampul: dari BUKU.warna, atau diambil dari tepi gambar cover */
+    function warnai(w) { document.documentElement.style.setProperty('--sampul', w); }
+    warnai(BUKU.warna || '#5b2c0f');
+    if (!BUKU.warna && BUKU.cover) {
+        const foto = new Image();
+        foto.onload = () => {
+            try {
+                const c = document.createElement('canvas');
+                c.width = c.height = 20;
+                const g = c.getContext('2d');
+                g.drawImage(foto, 0, 0, 20, 20);
+                const d = g.getImageData(0, 0, 20, 20).data;
+                let r = 0, gr = 0, b = 0, n = 0;
+                for (let i = 0; i < 400; i++) {
+                    const x = i % 20, y = Math.floor(i / 20);
+                    if ((x > 1 && x < 18 && y > 1 && y < 18) || d[i * 4 + 3] < 200) continue;
+                    r += d[i * 4]; gr += d[i * 4 + 1]; b += d[i * 4 + 2]; n++;
+                }
+                if (n) warnai(`rgb(${Math.round(r / n)}, ${Math.round(gr / n)}, ${Math.round(b / n)})`);
+            } catch (e) { /* dibuka langsung dari file: browser melarang membaca warna gambar */ }
+        };
+        foto.src = BUKU.cover;
+    }
+
+    const jumlah = BUKU.halaman.length;
+    const template = original.cloneNode(true);
+    const stage = document.createElement('div');
+    stage.className = 'stage';
+    original.replaceWith(stage);
+
+    let base = [], pages = [], leaves = [], sampul, font = [];
+    let jarakKiri = 0, belakang = null, area, S = 0, W, H, artH, step, total = 1, single, leaf, drag = null, busy = false;
+    let current = -1;   // -1 = buku masih tertutup
+
+    function el(kelas) {
+        const d = document.createElement('div');
+        d.className = kelas;
+        return d;
+    }
+
+    function sheet(n) {
+        const wrap = el('sheet');
+        wrap.style.width = W + 'px';
+        const book = template.cloneNode(true);
+        const art = book.querySelector('article');
+        art.style.height = artH + 'px';
+        if (single) { art.style.columnCount = 1; art.style.columnGap = '40px'; }
+        const x = n * step;
+        art.style.transform = `translateX(${-x}px)`;
+        art.style.clipPath = `inset(-20px ${-x}px -20px ${x}px)`;
+        book.querySelectorAll('#page-numbers li').forEach((li, i) => {
+            const k = single ? n + 1 : n * 2 + i + 1;
+            li.textContent = k > jumlah ? '\u00a0' : k;
+        });
+        art.querySelectorAll('.hal').forEach((hal, i) => {
+            hal.style.height = artH + 'px';
+            hal.style.fontSize = (font[i] || 1) + 'em';
+        });
+        wrap.appendChild(book);
+        return wrap;
+    }
+
+    /* potongan halaman: 'left', 'right', atau 'full' */
+    function clip(n, part, jenis = 'paper') {
+        const c = el('clip ' + jenis);
+        const s = sheet(n);
+        c.style.left = part === 'right' ? '50%' : '0';
+        c.style.width = part === 'full' ? '100%' : '50%';
+        if (part === 'right') s.style.left = -W / 2 + 'px';
+        c.appendChild(s);
+        return c;
+    }
+
+    /* satu lembar dengan sisi depan dan belakang */
+    function lembar(front, back) {
+        const d = el('leaf');
+        d.style.cssText = `left:${single ? 0 : 50}%;width:${single ? 100 : 50}%;transform-origin:left center`;
+        front.classList.add('front');
+        back.classList.add('back');
+        [front, back].forEach(f => { f.style.left = '0'; f.style.width = '100%'; });
+        d.append(front, back);
+        return d;
+    }
+
+    function sisiSampul() {
+        const d = el('clip depan');
+        if (BUKU.cover) {
+            const img = document.createElement('img');
+            img.src = BUKU.cover;
+            img.alt = BUKU.judul;
+            img.draggable = false;
+            d.appendChild(img);
+        } else {
+            d.textContent = BUKU.judul;
+        }
+        return d;
+    }
+
+    /* sampul belakang: hanya gambar (blurb), muncul setelah halaman terakhir */
+    function buatBelakang() {
+        const depan = el('clip');
+        const bingkai = single ? el('papan kanan') : clip(total - 1, 'right', 'cover');
+        const halamanAkhir = clip(total - 1, single ? 'full' : 'right');
+        depan.append(bingkai, halamanAkhir);
+        if (single) {
+            bingkai.style.cssText = 'left:0;right:0';
+            halamanAkhir.style.cssText = `left:0;width:${W}px;top:8px;bottom:8px`;
+        } else {
+            [bingkai, halamanAkhir].forEach(x => { x.style.left = '0'; x.style.width = '100%'; });
+        }
+        const gambar = el('clip depan');
+        const img = document.createElement('img');
+        img.src = BUKU.coverBelakang;
+        img.alt = '';
+        img.draggable = false;
+        gambar.appendChild(img);
+        return lembar(depan, gambar);
+    }
+
+    function geserBelakang(p) {
+        stage.style.transform = single ? `translateX(${(W + 8 - S / 2) * p}px)` : `translateX(${25 * p}%)`;
+        stage.style.clipPath = p > 0 ? 'none' : '';
+    }
+
+    const akhir = () => BUKU.coverBelakang ? total : total - 1;
+
+    function build() {
+        const parts = single ? ['full'] : ['left', 'right'];
+        if (single) {   // papan sampul: kiri (dengan kertas kosong) dan kanan
+            const kiri = el('papan kiri'), kanan = el('papan kanan');
+            kiri.style.cssText = `left:${-jarakKiri}px;width:${S + jarakKiri}px`;
+            kiri.appendChild(el('kertas'));
+            kanan.style.cssText = `left:${S}px;right:0`;
+            base = [kiri, kanan];
+        } else {
+            base = parts.map(p => clip(0, p, 'cover'));
+        }
+        pages = [];
+        leaves = [];
+        for (let n = 0; n < total; n++) pages.push(parts.map(p => clip(n, p)));
+        for (let n = 0; n < total - 1; n++) {
+            const front = clip(n, single ? 'full' : 'right');
+            const back = single ? el('clip paper blank') : clip(n + 1, 'left');
+            leaves.push(lembar(front, back));
+        }
+
+        let dalam;   // sisi dalam sampul
+        if (single) {
+            dalam = el('clip belakang');
+        } else {
+            dalam = el('clip');
+            const kiri = [clip(0, 'left', 'cover'), clip(0, 'left')];
+            kiri.forEach(k => { k.style.width = '100%'; });
+            dalam.append(...kiri);
+        }
+        sampul = lembar(sisiSampul(), dalam);
+        belakang = BUKU.coverBelakang ? buatBelakang() : null;
+        area = el('area');
+        area.append(...pages.flat(), ...leaves, sampul);
+        if (belakang) area.appendChild(belakang);
+        if (single) {
+            area.style.cssText = `left:${S}px;top:8px;bottom:8px;right:8px`;
+            [sampul, belakang].forEach(l => {
+                if (l) l.style.cssText += `;top:-8px;bottom:-8px;width:${W + 8}px`;
+            });
+            stage.replaceChildren(...base, area);
+        } else {
+            stage.replaceChildren(...base, area);
+        }
+    }
+
+    function toggle(e, on) {
+        e.style.opacity = on ? '' : '0';
+        e.style.pointerEvents = on ? '' : 'none';
+    }
+
+    function hideLeaves() {
+        [...leaves, sampul, belakang].filter(Boolean).forEach(l => {
+            l.style.transform = '';
+            l.style.pointerEvents = 'none';
+            [...l.children].forEach(f => toggle(f, false));
+        });
+    }
+
+    /* buku tertutup digeser ke tengah layar */
+    function geser(p) {
+        stage.style.transform = single ? `translateX(${-S / 2 * (1 - p)}px)` : `translateX(${-25 * (1 - p)}%)`;
+    }
+
+    function show() {
+        hideLeaves();
+        base.forEach(b => toggle(b, current >= 0));
+        pages.forEach((parts, n) => parts.forEach(p => toggle(p, n === current)));
+        if (current < 0) [...sampul.children].forEach(f => toggle(f, true));
+        stage.style.clipPath = '';
+        geser(current < 0 ? 0 : 1);
+        if (belakang && current === total) {
+            base.forEach(b => toggle(b, false));
+            belakang.style.transform = 'rotateY(-180deg)';
+            belakang.style.pointerEvents = '';
+            [...belakang.children].forEach(f => toggle(f, true));
+            geserBelakang(1);
+        }
+        leaf = null;
+    }
+
+    function layout() {
+        const diAkhir = belakang && current === total;
+        single = !matchMedia('(min-width: 50em)').matches;
+        stage.style.height = 'auto';
+        stage.style.transform = '';
+        stage.replaceChildren();
+
+        /* ukuran seperti buku: halaman tegak, tinggi sekitar 1,45 x lebar */
+        const gaya = getComputedStyle(box);
+        const tepi = parseFloat(gaya.paddingTop) + parseFloat(gaya.paddingBottom);
+        const tinggiLayar = innerHeight - tepi;
+        stage.style.width = '';
+        const lebarLayar = stage.clientWidth;
+        const lebar = Math.floor(Math.min(lebarLayar, single ? tinggiLayar / 1.32 : tinggiLayar * 1.38));
+        stage.style.width = lebar + 'px';
+        stage.classList.toggle('tunggal', single);
+        S = single ? Math.round(lebar * .14) : 0;       // lebar kertas kosong di kiri (HP)
+        W = single ? lebar - S - 8 : lebar;
+        const bingkai = single ? 16 : 0;
+        /* HP: jarak buku ke tepi kiri layar, supaya kertas dan sampul sampai ujung */
+        jarakKiri = single ? Math.ceil(stage.getBoundingClientRect().left) : 0;
+        stage.style.setProperty('--tepi', jarakKiri + 'px');
+        const tinggiBuku = Math.min(tinggiLayar, single ? lebar * 1.6 : lebar / 1.38) - bingkai;
+
+        /* ukur tinggi header, footer, dan sampul supaya buku pas di layar */
+        step = 0;
+        artH = 200;
+        font = [];
+        const test = sheet(0);
+        stage.appendChild(test);
+        const extra = test.offsetHeight - artH;
+        test.remove();
+        artH = Math.max(140, Math.floor(tinggiBuku - extra));
+
+        const probe = sheet(0);
+        stage.appendChild(probe);
+        const art = probe.querySelector('article');
+        step = art.clientWidth + (parseFloat(getComputedStyle(art).columnGap) || 0);
+        H = probe.offsetHeight;
+        stage.style.height = H + bingkai + 'px';
+
+        /* font dikecilkan kalau isi halaman tidak muat, sisanya bisa di-scroll */
+        font = [...art.querySelectorAll('.hal')].map(hal => {
+            let f = 1;
+            while (hal.scrollHeight > hal.clientHeight + 1 && f > .72) {
+                f = +(f - .04).toFixed(2);
+                hal.style.fontSize = f + 'em';
+            }
+            return f;
+        });
+        total = single ? jumlah : Math.ceil(jumlah / 2);
+        current = diAkhir ? total : Math.min(current, total - 1);
+        build();
+        show();
+    }
+
+    /* siapkan lembar yang ditarik. dir 1 = maju, -1 = mundur */
+    function prepare(dir) {
+        const from = dir === 1 ? current : current - 1;
+        const to = from + 1;
+        hideLeaves();
+        if (belakang && from === total - 1) {   // menutup atau membuka sampul belakang
+            base.forEach((b, side) => toggle(b, side === 0));
+            pages.forEach((parts, n) => parts.forEach((p, side) => toggle(p, !single && n === from && side === 0)));
+            leaf = belakang;
+        } else if (from < 0) {   // membuka atau menutup sampul
+            base.forEach((b, side) => toggle(b, side === 1));
+            pages.forEach((parts, n) => parts.forEach((p, side) => toggle(p, n === 0 && (single || side === 1))));
+            leaf = sampul;
+        } else {
+            base.forEach(b => toggle(b, true));
+            pages.forEach((parts, n) => parts.forEach((p, side) =>
+                toggle(p, single ? n === to : n === (side === 0 ? from : to))));
+            leaf = leaves[from];
+        }
+        [...leaf.children].forEach(f => toggle(f, true));
+    }
+
+    /* p = 0 (belum dibalik) sampai 1 (sudah dibalik) */
+    function sudutAkhir() {
+        if (!single || leaf === belakang) return 180;
+        const lebar = leaf === sampul ? W + 8 : W;
+        for (let a = 91; a < 180; a++) {
+            const r = a * Math.PI / 180;
+            const ujung = W / 2 + (lebar * Math.cos(r) - W / 2) * 2500 / (2500 - lebar * Math.sin(r));
+            if (ujung <= -(S + jarakKiri)) return a;
+        }
+        return 180;
+    }
+
+    function setTurn(p) {
+        leaf.style.transform = `rotateY(${-sudutAkhir() * p}deg)`;
+        [...leaf.children].forEach(f => {
+            const gelap = single && f.classList.contains('back') ? 0 : .2;
+            f.style.filter = `brightness(${1 - gelap * Math.sin(Math.PI * p)})`;
+        });
+        if (leaf === sampul) geser(p);
+        if (leaf === belakang) geserBelakang(p);
+    }
+
+    function settle(from, to, done) {
+        busy = true;
+        const jarak = Math.abs(to - from);
+        const start = performance.now(), time = single ? 120 + 260 * jarak : 150 + 450 * jarak;
+        (function frame(now) {
+            const t = Math.max(0, Math.min(1, (now - start) / time));
+            setTurn(from + (to - from) * (1 - Math.pow(1 - t, single ? 1.6 : 3)));
+            if (t < 1) return requestAnimationFrame(frame);
+            busy = false;
+            done();
+        })(start);
+    }
+
+    /* posisi scroll disamakan di semua salinan halaman */
+    stage.addEventListener('scroll', e => {
+        const t = e.target;
+        if (!t.classList || !t.classList.contains('hal')) return;
+        stage.querySelectorAll(`.hal[data-i="${t.dataset.i}"]`).forEach(x => {
+            if (x !== t && x.scrollTop !== t.scrollTop) x.scrollTop = t.scrollTop;
+        });
+    }, true);
+
+    stage.addEventListener('pointerdown', e => {
+        if (busy || drag || e.button || e.target.closest('a')) return;
+        const x = e.clientX - stage.getBoundingClientRect().left;
+        let dir = single ? 0 : (current < 0 || x > W / 2 ? 1 : -1);
+        if (!single && belakang && current === total) dir = -1;
+        drag = { x: e.clientX, y: e.clientY, dir, p: 0, on: false, id: e.pointerId };
+        stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', e => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const dx = e.clientX - drag.x;
+        if (!drag.on) {
+            if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+            const dir = drag.dir || (dx < 0 ? 1 : -1);
+            if ((dir === 1 && dx > 0) || (dir === -1 && dx < 0)) return;
+            if (current + dir < -1 || current + dir > akhir()) return;
+            drag.dir = dir;
+            drag.on = true;
+            prepare(dir);
+            stage.classList.add('drag');
+        }
+        drag.p = Math.max(0, Math.min(1, -dx * drag.dir / (W * (single ? .8 : .7))));
+        setTurn(drag.dir === 1 ? drag.p : 1 - drag.p);
+    });
+
+    function release(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const { on, dir, p } = drag;
+        drag = null;
+        stage.classList.remove('drag');
+        if (!on) return;
+        const go = e.type === 'pointerup' && p > .25;
+        const at = dir === 1 ? p : 1 - p;
+        const end = dir === 1 ? (go ? 1 : 0) : (go ? 0 : 1);
+        settle(at, end, () => { if (go) current += dir; show(); });
+    }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+
+    let lastW = innerWidth, lastH = innerHeight, timer;
+    addEventListener('resize', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            /* perubahan tinggi kecil (address bar HP) diabaikan */
+            if ((innerWidth !== lastW || Math.abs(innerHeight - lastH) > 120) && !busy && !drag) {
+                lastW = innerWidth;
+                lastH = innerHeight;
+                layout();
+            }
+        }, 200);
+    });
+
+    layout();
+    document.fonts.ready.then(() => { if (!busy && !drag) layout(); });
+})();
+</script>
+</body>
+</html>
