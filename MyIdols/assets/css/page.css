@@ -1,0 +1,52 @@
+
+.pagination-main{
+    text-align: center;
+    margin: 20px 20px 60px;
+    user-select: none;
+}
+
+.pagination-main li{
+    display: inline-block;
+    margin: 5px;
+    box-shadow: 0 5px 25px rgb(1 1 1 / 10%);
+}
+
+.pagination-main li a{
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: 500;
+    line-height: 45px;
+}
+
+.previous-page, .next-page{
+    background: #000000;
+    width: 80px;
+    border-radius: 45px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.previous-page:hover{
+    transform: translateX(-5px);
+}
+
+.next-page:hover{
+    transform: translateX(5px);
+}
+
+.current-page, .dots{
+    background: #ccc;
+    width: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.active-page{
+    background: #000000;
+}
+
+.disable{
+    background: #ccc;
+}
+

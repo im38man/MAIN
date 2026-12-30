@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css?family=Pacifico|Open+Sans:300');
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-weight: 10;
+  font-size: 3em;
+  text-align: center;
+}

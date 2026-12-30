@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css?family=Pacifico|Open+Sans:300');
+:root {
+  --header-height: 3.5rem;
+}
+
+.navp {
+  height: var(--header-height);
+}
+
+hpp {
+  font-family: 'Pacifico', cursive;
+  font-weight: 300;
+  font-size: 2em;
+  color: purple;
+  text-align: center;
+  top: 0;
+  left: 0;
+  height: 50px;
+  width: 100%;
+  box-shadow: 0 2px 16px hsla(220, 32%, 8%, .3);
+  z-index: var(--z-fixed);
+}
+
+hp {
+  font-family: 'Pacifico', cursive;
+  font-weight: 300;
+  font-size: 2em;
+  color: purple;
+  text-align: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 50px;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 16px hsla(220, 32%, 8%, .3);
+  z-index: var(--z-fixed);
+}
